@@ -9,4 +9,5 @@ res://Tear/scenes/vfx.tscn::b88132285df223c24ec98d63d6649283::1795948758::res://
 res://Tear/scenes/cutin.tscn::5fb1bb630c0948137e654820f44a7a7e::1795013432::res://.godot/exported/133200997/export-8db7894c17b4f908856dc064f734c04c-cutin.scn
 res://Tear/scenes/selection_reticle.tscn::01e5ab3ad78c6d80bce8a52a9c1c02dc::1796040382::res://.godot/exported/133200997/export-a6871dbbb852a6ed415075f149346ba3-selection_reticle.scn
 res://Tear/scenes/tear_merchant.tscn::cc3575df5f8ef352b0492dd2023ca9a6::1795948758::res://.godot/exported/133200997/export-f0f1b0565b5543df5f0d98b97cf631a2-tear_merchant.scn
-res://Tear/scenes/tear_rest_site.tscn::64cba330ecfe82794fd3b84ae158122c::1795948758::res://.godot/exported/133200997/export-c78aa5b6600006039e83d73f763dfb1a-tear_rest_site.scn
+res://Tear/scenes/tear_rest_site.tscn::5c7c6ead9c2bd2d5d7b7f5bd677cc261::1796042052::res://.godot/exported/133200997/export-c78aa5b6600006039e83d73f763dfb1a-tear_rest_site.scn
+res://Tear/scenes/tear_rest_site_backup.tscn::8f64493363414893281a6b88a0733e2e::1796042006::res://.godot/exported/133200997/export-2e344da851289cdbb375db74bf09a0bd-tear_rest_site_backup.scn

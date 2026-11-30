@@ -63,7 +63,7 @@
   "TEAR-CHARGE.description": "[gold]Arte[/gold]\nGain {Energy:energyIcons()}. \n{EarthFonon}{DarkFonon}: Gain {Energy:energyIcons()}.",
 
   "TEAR-FORCE_FIELD.title": "Force Field",
-  "TEAR-FORCE_FIELD.description": "[gold]Fonic Hymn[/gold]\n{IsMultiplayer:ALL Allies gain |Gain } {BufferPower:diff()} [gold]Buffer[/gold]. \nGain {EarthFonon}.",
+  "TEAR-FORCE_FIELD.description": "[gold]Fonic Hymn[/gold]\nALL allies gain {BufferPower:diff()} [gold]Buffer[/gold]. \nGain {EarthFonon}.",
 
   "TEAR-FIRST_AID.title": "First Aid",
   "TEAR-FIRST_AID.description": "[gold]Arte[/gold]\nHeal {Heal:diff()} HP. \n{WaterFonon}{DarkFonon}: Double the healing. \nCannot heal above the HP you had at the start of combat.",
