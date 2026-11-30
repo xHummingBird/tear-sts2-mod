@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using Tear.TearCode.Extensions;
+using Tear.TearCode.Mechanics;
 using Tear.TearCode.Powers;
 using Tear.TearCode.Relics;
 
@@ -15,7 +16,7 @@ public class GrandCross() : TearCard(
     2,
     CardType.Attack,
     CardRarity.Rare,
-    TargetType.AllEnemies)
+    TargetType.AllEnemies), IFonicHymn
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

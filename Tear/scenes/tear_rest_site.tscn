@@ -1,64 +1,136 @@
-[gd_scene load_steps=7 format=3 uid="uid://ctm7sutykwtlp"]
+[gd_scene load_steps=7 format=3 uid="uid://bq476jsjbtg4h"]
 
-[ext_resource type="Script" uid="uid://btspvngi6mq1d" path="res://TearCode/Nodes/TearNRestSiteCharacter.cs" id="1_nrpkg"]
-[ext_resource type="Texture2D" uid="uid://cc8opqvbjebho" path="res://Tear/images/spritesheets/idle_rest_merchant.png" id="2_oh476"]
-[ext_resource type="PackedScene" uid="uid://5fkryglj1k0e" path="res://Tear/scenes/selection_reticle.tscn" id="4_rlv4i"]
+[ext_resource type="Script" uid="uid://btspvngi6mq1d" path="res://TearCode/Nodes/TearNRestSiteCharacter.cs" id="1_nsbi6"]
+[ext_resource type="Texture2D" uid="uid://cc8opqvbjebho" path="res://Tear/images/spritesheets/idle_rest_merchant.png" id="2_8kolw"]
+[ext_resource type="PackedScene" uid="uid://5fkryglj1k0e" path="res://Tear/scenes/selection_reticle.tscn" id="5_t27ad"]
 
-[sub_resource type="Animation" id="Animation_nrpkg"]
+[sub_resource type="Animation" id="Animation_ebjc6"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Visuals/idle:texture")
+tracks/0/path = NodePath(".:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_oh476")]
+"values": [ExtResource("2_8kolw")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
 }
 
-[sub_resource type="Animation" id="Animation_j33mo"]
-length = 0.2
+[sub_resource type="Animation" id="Animation_xu5ug"]
+resource_name = "rest_site"
+length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Visuals/idle:texture")
+tracks/0/path = NodePath(".:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_oh476")]
+"values": [ExtResource("2_8kolw")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5eihg"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qe8jq"]
 _data = {
-&"RESET": SubResource("Animation_nrpkg"),
-&"wait": SubResource("Animation_j33mo")
+&"RESET": SubResource("Animation_ebjc6"),
+&"rest_site": SubResource("Animation_xu5ug")
 }
 
 [node name="TearRestSite" type="Node2D"]
 scale = Vector2(1.75, 1.75)
-script = ExtResource("1_nrpkg")
+script = ExtResource("1_nsbi6")
 
-[node name="Visuals" type="Node2D" parent="."]
-z_as_relative = false
-position = Vector2(100, 80)
+[node name="Visuals" type="Sprite2D" parent="."]
+position = Vector2(136, -18.857143)
 scale = Vector2(-1.3, 1.3)
-
-[node name="idle" type="Sprite2D" parent="Visuals"]
-position = Vector2(-28.13187, -80.00001)
-texture = ExtResource("2_oh476")
+texture = ExtResource("2_8kolw")
+hframes = 3
+vframes = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Visuals")
 libraries = {
-&"": SubResource("AnimationLibrary_5eihg")
+&"": SubResource("AnimationLibrary_qe8jq")
 }
-autoplay = "wait"
+autoplay = "rest_site"
 
 [node name="ControlRoot" type="Control" parent="."]
 layout_mode = 3
@@ -66,34 +138,34 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="SelectionReticle" parent="ControlRoot" instance=ExtResource("4_rlv4i")]
+[node name="SelectionReticle" parent="ControlRoot" instance=ExtResource("5_t27ad")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 24.000002
-offset_top = -154.85713
-offset_right = 174.28569
-offset_bottom = 91.42854
+offset_left = 18.285713
+offset_top = -155.42857
+offset_right = 223.42856
+offset_bottom = 119.999954
 
 [node name="Hitbox" type="Control" parent="ControlRoot"]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 25.14286
-offset_top = -161.14285
-offset_right = 174.2857
-offset_bottom = 96.0
+offset_left = 5.142868
+offset_top = -158.0
+offset_right = 228.0
+offset_bottom = 123.99997
 
 [node name="ThoughtBubbleRight" type="Control" parent="ControlRoot"]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 154.28572
-offset_top = -121.71429
-offset_right = 154.28572
-offset_bottom = -121.71429
+offset_left = 174.85715
+offset_top = -122.85714
+offset_right = 174.85715
+offset_bottom = -122.85714
 
 [node name="ThoughtBubbleLeft" type="Control" parent="ControlRoot"]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 40.0
-offset_top = -125.14285
-offset_right = 40.0
-offset_bottom = -125.14285
+offset_left = 58.857143
+offset_top = -108.0
+offset_right = 58.857143
+offset_bottom = -108.0
